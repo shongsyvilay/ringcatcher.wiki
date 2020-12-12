@@ -153,6 +153,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
             beginButton.visibility = View.VISIBLE
         }
 ```
+Now that we are all done with the setup, let's get to the fun part.
+
+### Getting Physical
 
 
 ## Further Discussion/Conclusions
