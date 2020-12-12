@@ -15,7 +15,7 @@ For implementing the app you will need:
 For the beginning of the tutorial, I would like for you to come up with a story that will involve a person trying to catch an item. The story that this tutorial will follow is one where someone who is about to propose has to catch a ring thrown by their friend! If you do not want to come up with your own story, feel free to use the images and story this tutorial provides. If you choose to follow the tutorial you will need to download these [photos](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/drawable-xxhdpi) eventually.
 
 ### Setting up the main page
-Begin by creating a new project and use an empty activity. Name it whatever you please, everything else will be default except for the minimum SDK which will be filled in as API 21: Android 5.0 (Lollipop). After you hit finish, the IDE will need a few seconds to set up all the files. 
+Begin by creating a new project and use an empty activity. Name it whatever you please, everything else will be default except for the minimum SDK which will be filled in as API 21: Android 5.0 (Lollipop). After you hit finish, the IDE will need a few seconds to set up all the files. This section will be mainly copying and pasting since you should know how the following code operates and is not the subject of the tutorial.
 
 Once it is finished loading, replace the default colors.xml, strings.xml, and style.xml files in the **app/res/layout/values** folder. If you are also using the tutorial's photos download those as well in the link above and put them in the **app/res/layout/drawable** folder. A prompt will show up saying that the files already exist, go ahead and click on _Overwrite for all_. After that drive, down to the **app/res/layout** folder and open up the activity_main.xml file. Delete the default TextView and insert the following code (this is using the _fireworks_ photo, but feel free to use your own photo): 
 ```
@@ -120,7 +120,39 @@ Once it is finished loading, replace the default colors.xml, strings.xml, and st
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 ```
-This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the onCreate
+This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the ```onCreate(savedInstanceState: Bundle?)``` method.
+
+```
+override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        this.requestWindowFeature(Window.FEATURE_NO_TITLE); this.getWindow().setFlags(
+            WindowManager.LayoutParams.FLAG_FULLSCREEN,
+            WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        setContentView(R.layout.activity_main)
+
+        val startButton = findViewById<Button>(R.id.startButton)
+        val nextButton = findViewById<Button>(R.id.nextButton)
+        val beginButton = findViewById<Button>(R.id.beginButton)
+        val spotText = findViewById<TextView>(R.id.spotText)
+        val fireworksView = findViewById<ImageView>(R.id.fireworksView)
+        val friendsView = findViewById<ImageView>(R.id.friendsView)
+        val friendsText = findViewById<TextView>(R.id.friendsText)
+
+        startButton.setOnClickListener {
+            startButton.visibility = View.GONE
+            spotText.visibility = View.VISIBLE
+            nextButton.visibility = View.VISIBLE
+        }
+
+        nextButton.setOnClickListener {
+            spotText.visibility = View.GONE
+            fireworksView.visibility = View.GONE
+            friendsView.visibility = View.VISIBLE
+            friendsText.visibility = View.VISIBLE
+            nextButton.visibility = View.GONE
+            beginButton.visibility = View.VISIBLE
+        }
+```
 
 
 ## Further Discussion/Conclusions
