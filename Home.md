@@ -8,18 +8,18 @@ The demo application you will create will be using these sensors to move an imag
 For implementing the app you will need: 
 * A physical Android device with motion sensors. Note: You will not be able to test motion sensors on an emulator. (I tried) 
 * Android Studio
+* Download the [colors.xml](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/values/colors.xml), [strings.xml](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/values/strings.xml), and [style.xml](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/values/style.xml) files
 
 ## Step-by-step coding instructions
 ### Create a Story
-For the beginning of the tutorial, I would like for you to come up with a story that will involve a person trying to catch an item. The story that this tutorial will follow is one where someone who is about to propose has to catch a ring thrown by their friend! If you do not want to come up with your own story, feel free to use the images and story this tutorial provides. If you choose to follow the tutorial you will need to download these [photos](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/drawable-xxhdpi).
+For the beginning of the tutorial, I would like for you to come up with a story that will involve a person trying to catch an item. The story that this tutorial will follow is one where someone who is about to propose has to catch a ring thrown by their friend! If you do not want to come up with your own story, feel free to use the images and story this tutorial provides. If you choose to follow the tutorial you will need to download these [photos](https://github.com/shongsyvilay/ringcatcher/tree/master/app/src/main/res/drawable-xxhdpi) eventually.
 
 ### Setting up the main page
-Begin by creating a new project and use an empty activity. Name it whatever you please, everything else will be default except for the minimum SDK which will be filled in as API 19: Android 4.4 (KitKat). After you hit finish, the IDE will need a few seconds to set up all the files. 
+Begin by creating a new project and use an empty activity. Name it whatever you please, everything else will be default except for the minimum SDK which will be filled in as API 21: Android 5.0 (Lollipop). After you hit finish, the IDE will need a few seconds to set up all the files. 
 
-Once it is finished loading,  drive down to the **app/res/layout** folder and open up the activity_main.xml file. Delete the default TextView and insert the following code (this is using the _fireworks_ photo, but feel free to use your own photo): 
+Once it is finished loading, replace the default colors.xml, strings.xml, and style.xml files in the **app/res/layout/values** folder. If you are also using the tutorial's photos download those as well in the link above and put them in the **app/res/layout/drawable** folder. A prompt will show up saying that the files already exist, go ahead and click on _Overwrite for all_. After that drive, down to the **app/res/layout** folder and open up the activity_main.xml file. Delete the default TextView and insert the following code (this is using the _fireworks_ photo, but feel free to use your own photo): 
 ```
-
-    <Button
+<Button
         android:id="@+id/startButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -44,8 +44,83 @@ Once it is finished loading,  drive down to the **app/res/layout** folder and op
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/spotText"
+        android:layout_width="411dp"
+        android:layout_height="27dp"
+        android:background="#90000000"
+        android:gravity="center"
+        android:rotation="90"
+        android:text="@string/spotText"
+        android:textColor="@color/white"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/startButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/nextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#90000000"
+        android:rotation="90"
+        android:text="@string/next"
+        android:textColor="@color/white"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/friendsView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/friends"
+        android:rotation="90"
+        android:scaleType="fitXY"
+        android:scaleX="2"
+        android:scaleY=".75"
+        android:src="@drawable/friends"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/friendsText"
+        android:layout_width="528dp"
+        android:layout_height="72dp"
+        android:background="#90000000"
+        android:gravity="center"
+        android:paddingStart="10dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="1dp"
+        android:rotation="90"
+        android:text="@string/friendsText"
+        android:textColor="@color/white"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/startButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/beginButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#90000000"
+        android:rotation="90"
+        android:text="@string/begin"
+        android:textColor="@color/white"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 ```
-This is adding a button and background photo to our main activity.
+This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the onCreate
 
 
 ## Further Discussion/Conclusions
