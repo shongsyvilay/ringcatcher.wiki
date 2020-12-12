@@ -156,6 +156,6 @@ override fun onCreate(savedInstanceState: Bundle?) {
 Now that we are all done with the setup, let's get to the fun part.
 
 ### Getting Physical
-
+Create a new activity by right-clicking the folder holding _MainActivity_, then _New -> Activity -> Empty Activity_ ![newactivity](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/newact.png)
 
 ## Further Discussion/Conclusions
