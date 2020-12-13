@@ -120,6 +120,7 @@ Once it is finished loading, replace the default colors.xml, strings.xml, and st
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 ```
+
 This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the ```onCreate(savedInstanceState: Bundle?)``` function.
 
 ```
@@ -249,6 +250,7 @@ Within the same _onCreate()_ function we are going to ask the sensorManager to f
         }
     }
 ```
+
 So far your code should look similar to:
 ![sensorCode1](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/sensorMang2.png)
 
@@ -293,8 +295,26 @@ In RingCatcher, the _friend_ image moves randomly and will drop our ring from th
             this.gyroscope = it
         }
     }
+
 ```
 
+Then we are going to generate random floats (putting into account the size of our images) so that we can move our _friend_ and _ring_ to the same random spot on the screen. To move the images, we are going to use X and Y translations. This code will also go inside the _onCreate()_ function and underneath the ```val height``` initialization. The extra 150.0F for the ring is to move close to the _friend's_ hand to simulate a toss.
+```
+        val randomFloat1 = (50..width-friend.width).random().toFloat()
+        val randomFloat2 = (0..height-friend.height).random().toFloat()
+        friend.translationX = randomFloat1
+        friend.translationY = randomFloat2
+        ring.translationX = randomFloat1 + 150.0F
+        ring.translationY = randomFloat2
+```
+
+Finally, we want to animate the _ring_ falling after it has appeared on the screen. Android has an easy way of doing this by using the _ObjectAnimator_ class. In our game we are going to animate the ring falling down, but there are ways to animate a loop rather than straight down. Again, in the _onCreate()_ function we are going to add the last bit.
+```
+        ObjectAnimator.ofFloat(ring, "translationX", 100F).apply {
+            duration = 7000
+            start()
+        }
+```
 
 ## Further Discussion/Conclusions
  
