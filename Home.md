@@ -4,6 +4,8 @@ Motion sensors are just that, they monitor the motion of a device. There are eig
 
 The demo application you will create will be using these sensors to move an image on the screen to the desired location. The user must be able to move the phone quickly enough and with enough of an angle to get it to the right location quickly. They won't have much time.
 
+Random note: missed opportunity was to make the game COVID-Dodger. Ah well. 
+
 ## Getting Started
 For implementing the app you will need: 
 * A physical Android device with motion sensors. Note: You will not be able to test motion sensors on an emulator. (I tried) 
