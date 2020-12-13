@@ -316,5 +316,54 @@ Finally, we want to animate the _ring_ falling after it has appeared on the scre
         }
 ```
 
+```
+    override fun onSensorChanged(event: SensorEvent?) {
+        val firstPosition = IntArray(2)
+        val secondPosition = IntArray(2)
+        val hand = findViewById<ImageView>(R.id.hand)
+        hand.getLocationInWindow(firstPosition)
+
+        val ring = findViewById<ImageView>(R.id.ring)
+        ring.getLocationInWindow(secondPosition)
+
+        when (event?.sensor?.type) {
+            Sensor.TYPE_ACCELEROMETER -> {
+                hand.translationX += event.values[0] * 1.5f
+                hand.translationY += event.values[1] * 1.5f
+            }
+
+            Sensor.TYPE_GYROSCOPE -> {
+                hand.translationY += (event.values[0] * 100)
+                hand.translationX += (event.values[1] * 100)
+            }
+        }
+
+        if(secondPosition[0] < 200 && !caught) {
+            val result = findViewById<TextView>(R.id.result)
+            result.text = getString(R.string.resultBad)
+            result.visibility = View.VISIBLE
+            sank = true
+        }
+
+        if(firstPosition[0] in secondPosition[0]-25..secondPosition[0]+25 && firstPosition[1] in secondPosition[1]-25..secondPosition[1]+25 && !sank) {
+            val result = findViewById<TextView>(R.id.result)
+            result.text = getString(R.string.you_caught_it)
+            result.visibility = View.VISIBLE
+            caught = true
+        }
+    }
+
+```
+
+
+
+```
+        beginButton.setOnClickListener {
+            val intent = Intent(this, Game::class.java)
+            startActivity(intent)
+        }
+```
+
+
 ## Further Discussion/Conclusions
  
