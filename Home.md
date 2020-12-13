@@ -269,7 +269,31 @@ Like mentioned before, the sensorManager can be used to register and unregister 
         sensorManager.unregisterListener(this, gyroscope)
     }
 ```
+
 Now that we have our sensors ready to go, let's put them to use. 
+
+In RingCatcher, the _friend_ image moves randomly and will drop our ring from that area. We need to grab those ImageViews from our layout and to make sure that our _friend_ does not go too far off the screen we need to get the height and width of the device's screen. This information is going to get packed into our _onCreate_ function. 
+```
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        val friend = findViewById<ImageView>(R.id.justfriend)
+        val ring = findViewById<ImageView>(R.id.ring)
+        val displayMetrics = DisplayMetrics()
+        windowManager.defaultDisplay.getMetrics(displayMetrics)
+        val width = displayMetrics.widthPixels
+        val height = displayMetrics.heightPixels
+
+        this.sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
+            this.accelerometer = it
+        }
+
+        sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let {
+            this.gyroscope = it
+        }
+    }
+```
 
 
 ## Further Discussion/Conclusions
