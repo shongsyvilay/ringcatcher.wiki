@@ -229,6 +229,8 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
+The sensorManager will be used to tell us which sensors we have available on the device, registering and unregistering event listeners, and it will return the values from those sensors to our application. If you would like to look at the list of what the SensorManager can do go [here](https://developer.android.com/reference/android/hardware/SensorManager). It can also give you the gravity of the Death Star in Empire units.
+
 
 
 ## Further Discussion/Conclusions
