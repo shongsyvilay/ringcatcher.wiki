@@ -231,6 +231,26 @@ class MainActivity : AppCompatActivity() {
 ```
 The sensorManager will be used to tell us which sensors we have available on the device, registering and unregistering event listeners, and it will return the values from those sensors to our application. If you would like to look at the list of what the SensorManager can do go [here](https://developer.android.com/reference/android/hardware/SensorManager). It can also give you the gravity of the Death Star in Empire units.
 
+Within the same _onCreate()_ method we are going to ask the sensorManager to find the sensors we are looking for and return them to us if they are not null. The _let _function is going to help us with null checks.
+
+```
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        this.sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+
+        sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
+            this.accelerometer = it
+        }
+
+        sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let {
+            this.gyroscope = it
+        }
+    }
+```
+So far your code should look similar to:
+![sensor](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/sensorMang.png)
 
 
 ## Further Discussion/Conclusions
