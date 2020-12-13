@@ -157,7 +157,7 @@ Now that we are all done with the setup, let's get to the fun part.
 
 ### Setting up the game page
 Create a new activity by right-clicking the folder holding _MainActivity_, then _New -> Activity -> Empty Activity_ ![newactivity](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/newact.png)
-Once your new activity is created, open up the activity's layout xml and from here change the ```ConstraintLayout``` to ```FrameLayout``` as shown in the picture. ![layoutchange](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/layoutchange.png)
+Once your new activity is created, I called mine RingCatcher, open up the activity's layout xml and from here change the ```ConstraintLayout``` to ```FrameLayout``` as shown in the picture. ![layoutchange](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/layoutchange.png)
 
 Then paste the following code to add the background and the images that we will be moving with motion sensor. As before, if you wish to use a different background and images, feel free to do so. 
 ```
@@ -214,10 +214,10 @@ Then paste the following code to add the background and the images that we will 
 And now for the fun part.
 
 ### Getting physical
-Now we are going back to the _MainActivity_ file. First, we are going to use a SensorManager to check whether the sensors we need on the device are available. To the main activity, we are going to declare a sensorManager variable and in the ```onCreate(savedInstanceState: Bundle?``` method we are going to initialize the sensorManager with the device's services. Like so: 
+Now we are going back to the _RingCatcher_ file. First, we are going to use a SensorManager to check whether the sensors we need on the device are available. To the main activity, we are going to declare a sensorManager variable and in the ```onCreate(savedInstanceState: Bundle?``` method we are going to initialize the sensorManager with the device's services. Like so and don't forget to import your packages: 
 
 ```
-class MainActivity : AppCompatActivity() {
+class RingCatcher : AppCompatActivity() {
 
     private lateinit var sensorManager: SensorManager
 
@@ -250,7 +250,9 @@ Within the same _onCreate()_ method we are going to ask the sensorManager to fin
     }
 ```
 So far your code should look similar to:
-![sensor](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/sensorMang.png)
+![sensorCode1](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/sensorMang2.png)
+
+
 
 
 ## Further Discussion/Conclusions
