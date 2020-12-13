@@ -120,7 +120,8 @@ Once it is finished loading, replace the default colors.xml, strings.xml, and st
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 ```
-
+Should look similar to (depending on the device the image will show correctly) :
+![main](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/mainimg.png)
 This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the ```onCreate(savedInstanceState: Bundle?)``` function.
 
 ```
