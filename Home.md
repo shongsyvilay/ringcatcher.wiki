@@ -308,13 +308,14 @@ Then we are going to generate random floats (putting into account the size of ou
         ring.translationY = randomFloat2
 ```
 
-Finally, we want to animate the _ring_ falling after it has appeared on the screen. Android has an easy way of doing this by using the _ObjectAnimator_ class. In our game we are going to animate the ring falling down, but there are ways to animate a loop rather than straight down. Again, in the _onCreate()_ function we are going to add the last bit.
+Finally, we want to animate the _ring_ falling after it has appeared on the screen. Android has an easy way of doing this by using the _ObjectAnimator_ class. In our game, we are going to animate the ring falling down, but there are ways to animate a loop rather than straight down. Again, in the _onCreate()_ function we are going to add the last bit.
 ```
         ObjectAnimator.ofFloat(ring, "translationX", 100F).apply {
             duration = 7000
             start()
         }
 ```
+
 
 ```
     override fun onSensorChanged(event: SensorEvent?) {
