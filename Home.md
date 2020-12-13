@@ -316,7 +316,9 @@ Finally, we want to animate the _ring_ falling after it has appeared on the scre
         }
 ```
 
+This tutorial is getting a little long, so I will be summing up this last bit here. After the translations have taken effect, we need to know the locations of our images, and to do this we use the _getLocationInWindow()_ function. This function gets the positions and stores them into the array. We will do this for the ring and the current position of the hand. I just noticed the error in this code, but finding the hand location should be done after the translation. I apologize for this error. This may not make a huge difference though since the _onSensorChanged()_ function is called each time there is a change so each incremental change is accounted for. 
 
+Moving on. Depending on the sensor type changes will be made to the hand in small ways. The reason I left them separately would be so the user could notice how each sensor moved the hand differently. The sensor values had to be multiplied to notice a difference in movement. The second part of the code is detecting whether the images are overlapping. If they overlap before the ring gets to the water, then we have a catch! If they don't, then looks like someone needs to buy a new ring...
 ```
     override fun onSensorChanged(event: SensorEvent?) {
         val firstPosition = IntArray(2)
@@ -355,9 +357,7 @@ Finally, we want to animate the _ring_ falling after it has appeared on the scre
     }
 
 ```
-
-
-
+Lastly, for this tutorial, we need to move back to the _MainActivity_ file to set a listener onto the button to make all the magic happen. 
 ```
         beginButton.setOnClickListener {
             val intent = Intent(this, Game::class.java)
@@ -365,6 +365,8 @@ Finally, we want to animate the _ring_ falling after it has appeared on the scre
         }
 ```
 
+The final screen should look like this.
+![final](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/game2.png)
 
 ## Further Discussion/Conclusions
  
