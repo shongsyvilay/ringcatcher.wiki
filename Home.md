@@ -370,4 +370,6 @@ The final screen should look like this.
 ![final](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/game2.png)
 
 ## Further Discussion/Conclusions
- 
+ Coding the motion sensors in a device is much easier than was initially expected. Testing the code, on the other hand, was much more difficult. I do not know if there are other alternatives to implementing motion sensors, but this implementation is from the Android documents. I believe this implementation is how they suggest it be done.[Here is the motion sensor documentation](https://developer.android.com/guide/topics/sensors/sensors_motion)[And here is the complete source code](https://github.com/shongsyvilay/ringcatcher)
+
+Thanks everyone!
