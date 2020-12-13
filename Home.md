@@ -120,7 +120,7 @@ Once it is finished loading, replace the default colors.xml, strings.xml, and st
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 ```
-This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the ```onCreate(savedInstanceState: Bundle?)``` method.
+This is adding our story's text, buttons, and background photos. If you are creating your own story, change the backgrounds in the ImageView by editting the ```android:src=@drawable/[filename]``` and modify the TextViews ```android:text="@string/[string-name]``` with your own story. Then we are going to go back _MainActivity_ and insert the following code in the ```onCreate(savedInstanceState: Bundle?)``` function.
 
 ```
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -214,7 +214,7 @@ Then paste the following code to add the background and the images that we will 
 And now for the fun part.
 
 ### Getting physical
-Now we are going back to the _RingCatcher_ file. First, we are going to use a SensorManager to check whether the sensors we need on the device are available. To the main activity, we are going to declare a sensorManager variable and in the ```onCreate(savedInstanceState: Bundle?``` method we are going to initialize the sensorManager with the device's services. Like so and don't forget to import your packages: 
+Now we are going back to the _RingCatcher_ file. First, we are going to use a SensorManager to check whether the sensors we need on the device are available. To the main activity, we are going to declare a sensorManager variable and in the ```onCreate(savedInstanceState: Bundle?``` function we are going to initialize the sensorManager with the device's services. Like so and don't forget to import your packages: 
 
 ```
 class RingCatcher : AppCompatActivity() {
@@ -231,7 +231,7 @@ class RingCatcher : AppCompatActivity() {
 ```
 The sensorManager will be used to tell us which sensors we have available on the device, registering and unregistering event listeners, and it will return the values from those sensors to our application. If you would like to look at the list of what the SensorManager can do go [here](https://developer.android.com/reference/android/hardware/SensorManager). It can also give you the gravity of the Death Star in Empire units.
 
-Within the same _onCreate()_ method we are going to ask the sensorManager to find the sensors we are looking for and return them to us if they are not null. The _let _function is going to help us with null checks.
+Within the same _onCreate()_ function we are going to ask the sensorManager to find the sensors we are looking for and return them to us if they are not null. The _let _function is going to help us with null checks.
 
 ```
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -252,7 +252,24 @@ Within the same _onCreate()_ method we are going to ask the sensorManager to fin
 So far your code should look similar to:
 ![sensorCode1](https://github.com/shongsyvilay/ringcatcher/blob/master/tutorial/sensorMang2.png)
 
+Next, we need to implement the SensorEventListener which will receive the data collected by the sensor. We are going to implement at the class level like so: ```
+class RingCatcher : AppCompatActivity(), SensorEventListener```. An error will appear that will tell you to _Implement members_ which will go ahead and do. Select both options, hit _OK_, and delete the TODOS. We will not be using the _onAccuracyChanged()_, but we will use _onSensorChanged()_. The _onSensorChanged()_ function is called whenever a sensor reports a new value. The SensorEvent object's data includes new data that the sensor collected, the data's accuracy, the sensor, and a timestamp that the data was generated. 
 
+Like mentioned before, the sensorManager can be used to register and unregister eventlisteners. We are now going to do just that. There are two functions that we need to override and they are _onResume()_ and _onPause()_. We registering the listeners during _onResume()_ instead of _onCreate_, because if the app were to go in the background and the user returns, then the listeners would no longer be there after a pause. The _registerListener()_ requires three inputs: the sensoreventlistener, the sensor, and the sampling period. The code should like like so
+```
+    override fun onResume() {
+        super.onResume()
+        sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_NORMAL)
+        sensorManager.registerListener(this, gyroscope, SensorManager.SENSOR_DELAY_NORMAL)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        sensorManager.unregisterListener(this, accelerometer)
+        sensorManager.unregisterListener(this, gyroscope)
+    }
+```
+Now that we have our sensors ready to go, let's put them to use. 
 
 
 ## Further Discussion/Conclusions
